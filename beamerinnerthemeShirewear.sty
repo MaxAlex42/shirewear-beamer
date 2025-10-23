@@ -1,0 +1,131 @@
+\mode<presentation>
+
+\setbeamertemplate{background}{
+	\begin{tikzpicture}
+		\useasboundingbox (0,0) rectangle(\the\paperwidth,\the\paperheight);
+		\fill[color=SWbrown] (0,0) rectangle (\the\paperwidth,\the\paperheight);
+		\ifnum\thepage>1\relax%
+		\useasboundingbox (0,0) rectangle(\the\paperwidth,\the\paperheight);
+		\fill[color=SWbg] (0,0) rectangle (\the\paperwidth,\the\paperheight);
+		\fi
+	\end{tikzpicture}
+}
+
+\newcommand\insertdepartment{}
+\newcommand\insertcourse{}
+\newcommand{\department}[1]{\def\insertdepartment{#1}}
+\newcommand{\course}[1]{\def\insertcourse{#1}}
+
+\makeatletter
+\defbeamertemplate*{title page}{Shirewear}[1][]{%
+	\vbox{}%
+	\vfill
+	\begingroup
+	\centering
+	\begin{beamercolorbox}[sep=8pt,center,#1]{title}
+		\usebeamerfont{title}\textbf{\inserttitle}\par
+	\end{beamercolorbox}
+	
+	\ifx\insertsubtitle\@empty\else%
+	\vskip0.25em
+	\begin{beamercolorbox}[sep=8pt,center,#1]{subtitle}
+		\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle\par
+	\end{beamercolorbox}
+	\fi
+	
+	\ifx\insertdepartment\@empty\else%
+	\ifx\insertcourse\@empty\else%
+	\vskip2em
+	\begin{beamercolorbox}[sep=8pt,center,#1]{university-course}
+		\usebeamerfont{author}\insertdepartment\hspace{1em}--\hspace{1em}\insertcourse
+	\end{beamercolorbox}
+	\fi
+	\fi
+	
+	\vskip0.25em
+	\begin{beamercolorbox}[sep=8pt,center,#1]{author}
+		\usebeamerfont{author}\insertauthor
+	\end{beamercolorbox}
+	
+	\vskip0.25em
+	\begin{beamercolorbox}[sep=8pt,center,#1]{date}
+		\usebeamerfont{date}\insertdate
+	\end{beamercolorbox}
+	\endgroup
+	\vfill
+}
+\makeatother
+
+\setbeamertemplate{title page}[Shirewear]
+
+\setbeamertemplate{items}[round]
+\setbeamertemplate{sections/subsections in toc}[round]
+\setbeamertemplate{caption}[numbered]
+\setbeamerfont{caption}{size=\footnotesize}
+
+\setbeamercolor{block title}{bg=SWbrown, fg=SWwhite}
+\setbeamercolor{block body}{bg=SWwhite, fg=SWink}
+
+\makeatletter
+\setbeamertemplate{block begin}{%
+	\par\vspace{\medskipamount}%
+	\begin{beamerboxesrounded}[%
+		upper=block title,
+		lower=block body,
+		width=\textwidth,
+		shadow=false
+		]{\insertblocktitle}
+		\usebeamerfont{block body}%
+	}
+	\setbeamertemplate{block end}{%
+	\end{beamerboxesrounded}%
+	\vspace{\smallskipamount}%
+}
+\makeatother
+
+\setbeamercolor{alerted text}{fg=SWvelvet}
+
+\setbeamercolor{block title alerted}{bg=SWvelvet, fg=SWwhite}
+\setbeamercolor{block body alerted}{bg=SWwhite,  fg=SWink}
+
+\makeatletter
+\setbeamertemplate{block alerted begin}{%
+	\par\vspace{\medskipamount}%
+	\begin{beamerboxesrounded}[%
+		upper=block title alerted,
+		lower=block body alerted,
+		width=\textwidth,
+		shadow=false
+		]{\insertblocktitle}%
+		\usebeamerfont{block body}%
+	}
+	\setbeamertemplate{block alerted end}{%
+	\end{beamerboxesrounded}%
+	\vspace{\smallskipamount}%
+}
+\makeatother
+
+\setbeamercolor{block title example}{bg=SWsage,  fg=SWink}
+\setbeamercolor{block body example}{bg=SWwhite, fg=SWink}
+
+\makeatletter
+\setbeamertemplate{block example begin}{%
+	\par\vspace{\medskipamount}%
+	\begin{beamerboxesrounded}[%
+		upper=block title example,
+		lower=block body example,
+		width=\textwidth,
+		shadow=false
+		]{\insertblocktitle}%
+		\usebeamerfont{block body}%
+	}
+	\setbeamertemplate{block example end}{%
+	\end{beamerboxesrounded}%
+	\vspace{\smallskipamount}%
+}
+\makeatother
+
+\setbeamertemplate{itemize items}[circle]
+
+\mode
+<all>

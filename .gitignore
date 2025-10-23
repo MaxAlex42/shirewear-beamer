@@ -1,0 +1,96 @@
+# ==============================
+# LaTeX build artifacts
+# ==============================
+
+## Common temporary files
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.brf
+*.idx
+*.ilg
+*.ind
+*.lof
+*.log
+*.lot
+*.nav
+*.out
+*.run.xml
+*.snm
+*.synctex.gz
+*.toc
+*.fdb_latexmk
+*.fls
+*.xdv
+
+## Intermediate or backup files
+*~
+*.bak
+*.tmp
+*.sav
+*.old
+
+# ==============================
+# Generated outputs
+# ==============================
+
+# Build directories from latexmk or the GitHub Action
+/build/
+/out/
+/latexmk/
+
+# Optional preview images created in CI
+*_page*.png
+
+# ==============================
+# TeX IDE / Editor files
+# ==============================
+
+# TeXShop, TeXworks, Overleaf
+*.synctex(busy)
+*.synctex.gz(busy)
+*.synctex.gz
+*.synctex
+*.pdfsync
+
+# VS Code LaTeX Workshop cache
+.vscode/
+*.code-workspace
+.latexmkrc
+*.fls
+*.fdb_latexmk
+
+# Kile, Texmaker, TeXstudio project files
+*.kilepr
+*.texproject
+*.texstudio
+
+# ==============================
+# GitHub / Actions specifics
+# ==============================
+
+# Logs and artifacts from GitHub Actions
+*.log
+*.auxlock
+*.dvi
+*.ps
+*.lof
+*.lot
+
+# Optional docs output for GitHub Pages
+# Uncomment if you want to ignore published PDFs in /docs
+# /docs/*.pdf
+
+# ==============================
+# System / OS
+# ==============================
+
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ==============================
+# Node / misc (if you ever use tooling)
+# ==============================
+node_modules/
